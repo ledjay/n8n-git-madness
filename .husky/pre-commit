@@ -1,0 +1,28 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit validation..."
+
+# Validate workflow JSON files
+if ls workflows/*.json 1> /dev/null 2>&1; then
+  echo "Validating workflows..."
+  for workflow in workflows/*.json; do
+    if [ -f "$workflow" ]; then
+      if ! node scripts/lib/workflow-validator.js "$workflow"; then
+        echo "❌ Pre-commit validation failed"
+        echo "Fix the errors above or use --no-verify to bypass"
+        exit 1
+      fi
+    fi
+  done
+fi
+
+# Check custom node justifications (if nodes exist)
+if [ -d "nodes" ] && [ "$(ls -A nodes)" ]; then
+  if [ ! -f "docs/custom-node-justification.md" ]; then
+    echo "⚠️  Warning: Custom nodes exist but no justification found"
+    echo "   Create docs/custom-node-justification.md"
+  fi
+fi
+
+echo "✅ Pre-commit validation passed"

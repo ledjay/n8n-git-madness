@@ -1,0 +1,15 @@
+{
+  "executions": {
+    "saveDataOnError": "all",
+    "saveDataOnSuccess": "all",
+    "saveDataManualExecutions": true
+  },
+  "nodes": {
+    "exclude": [],
+    "errorTriggerType": "n8n-nodes-base.errorTrigger"
+  },
+  "logs": {
+    "level": "info",
+    "output": "console"
+  }
+}
